@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#1e1b4b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Rounded App Tile -->
+  <rect x="48" y="48" width="928" height="928" rx="210" fill="url(#bg)"/>
+  <!-- Stacked Certificate Papers -->
+  <rect x="255" y="185" width="540" height="680" rx="34" fill="#c7d2fe" opacity="0.4" transform="rotate(4 525 525)"/>
+  <rect x="230" y="165" width="540" height="680" rx="34" fill="url(#paper)" filter="url(#shadow)"/>
+  <!-- Decorative Inner Border -->
+  <rect x="270" y="205" width="460" height="600" rx="18" fill="none" stroke="#c7d2fe" stroke-width="8"/>
+  <!-- Certificate Lines -->
+  <rect x="355" y="295" width="290" height="24" rx="12" fill="#4f46e5" opacity="0.85"/>
+  <rect x="315" y="385" width="370" height="36" rx="16" fill="#1e293b"/>
+  <rect x="350" y="465" width="300" height="16" rx="8" fill="#94a3b8"/>
+  <rect x="390" y="510" width="220" height="16" rx="8" fill="#cbd5e1"/>
+  <!-- Gold Award Ribbon Seal -->
+  <path d="M465 655 L430 780 L500 742 L570 780 L535 655 Z" fill="#f59e0b"/>
+  <circle cx="500" cy="645" r="76" fill="url(#gold)" stroke="#ffffff" stroke-width="12"/>
+  <circle cx="500" cy="645" r="46" fill="none" stroke="#fef3c7" stroke-width="6"/>
+</svg>
