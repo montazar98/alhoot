@@ -49,10 +49,11 @@
       "allowToChangeInstallationDirectory": true,
       "unicode": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "artifactName": "AlHoot-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "الحوت-Portable-${version}.${ext}"
+      "artifactName": "AlHoot-Portable-${version}.${ext}"
     }
   },
   "dependencies": {

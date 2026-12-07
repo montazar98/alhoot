@@ -6,6 +6,9 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -14,8 +17,10 @@ jobs:
         include:
           - os: macos-latest
             cmd: npm run build:mac
+            is_mac: true
           - os: windows-latest
             cmd: npm run build:win
+            is_mac: false
 
     runs-on: ${{ matrix.os }}
 
@@ -34,11 +39,42 @@ jobs:
       - name: Build application
         run: ${{ matrix.cmd }}
 
-      - name: Upload Release Artifacts
+      - name: Build macOS one-click .pkg installer
+        if: matrix.is_mac
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION:-1.0.0}"
+          pkgbuild \
+            --component "release/mac-arm64/الحوت.app" \
+            --install-location "/Applications" \
+            --identifier "com.alhoot.app" \
+            --version "$VERSION" \
+            "release/AlHoot-${VERSION}-arm64.pkg" || true
+          for f in release/*.dmg; do
+            [ -f "$f" ] && cp "$f" "release/AlHoot-${VERSION}-arm64.dmg" && break
+          done
+
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: alhoot-${{ matrix.os }}
           path: |
             release/*.dmg
+            release/*.pkg
             release/*.zip
             release/*.exe
+
+      - name: Upload Assets to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob 2>/dev/null || true
+          FILES=()
+          for f in release/AlHoot-*.dmg release/AlHoot-*.pkg release/*.exe; do
+            [ -f "$f" ] && FILES+=("$f")
+          done
+          if [ ${#FILES[@]} -gt 0 ]; then
+            gh release upload "${GITHUB_REF_NAME}" "${FILES[@]}" --clobber || true
+          fi
+        shell: bash
